@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use App\Models\User;
+use Illuminate\Support\Facades\URL;
 use App\Models\Role;
 
 
@@ -35,5 +36,9 @@ class AuthServiceProvider extends ServiceProvider
             // It uses the same internal logic but is called via the auth system.
             return $user->hasRole(Role::ROLE_MASTER);
         });
+
+        if($this->app->environment('production')) {
+        URL::forceScheme('https');
+    }
     }
 }
