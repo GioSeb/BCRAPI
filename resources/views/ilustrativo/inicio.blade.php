@@ -244,7 +244,7 @@
                     </div>
                 </div>
                 <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md">
-                    <form action="{{-- {{ route('contact.send') }} --}}" method="post" role="form">
+                    <form action="{{ route('contact.send') }}" method="post" role="form">
                         @csrf
                         <div class="flex flex-wrap -mx-3 mb-6">
                             <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">

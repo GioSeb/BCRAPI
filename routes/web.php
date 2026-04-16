@@ -15,6 +15,7 @@ use App\Http\Controllers\DenunciadosController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\SectorChequesController;
 use App\Http\Controllers\SeguimientoController;
+use App\Http\Controllers\ContactController;
 
 
 Route::get('/', function () {
@@ -98,6 +99,9 @@ Route::post('/crear/usuario', [UserController::class, 'store']);
 
 require __DIR__.'/auth.php';
 
+
+//INICIO
 Route::get('/inicio', function(){
     return view('ilustrativo.inicio');
 });
+Route::post('/contact-send', [ContactController::class, 'store'])->name('contact.send');
